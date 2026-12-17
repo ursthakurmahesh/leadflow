@@ -1,0 +1,186 @@
+# Leadflow: agentic lead capture, qualification, scoring and routing
+
+An end-to-end workflow for a services business that receives enquiries from
+Instagram and its website. It captures a lead, extracts the facts a salesperson
+needs, stores it once even if the same person writes twice, scores it Hot, Warm or
+Cold against a written rubric, and then acts: books a consultation for a hot
+lead, asks a warm lead the one question that would change the score, parks a cold
+one, and hands anything sensitive or uncertain to a human.
+
+Everything runs offline with no key. With a Gemini key it runs the same code path
+with a real model, which is how the evaluation report was produced.
+
+```
+Instagram DM / comment / lead form ─┐
+                                    ├─> normalise ─> de-duplicate ─> qualify ─> store ─> score ─> act
+Website contact form ───────────────┘        (identity keys)      (schema-validated   (SQLite)  (rubric)  (booking /
+                                                                    extraction with                        follow-up /
+                                                                    repair and retry)                      nurture /
+                                                                                                           human)
+```
+
+The diagram in `docs/workflow-diagram.svg` shows the same flow with the failure
+paths and the audit trail.
+
+## Quick start
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements.txt
+
+# 1. replay a hot lead through the whole workflow, printing every stage
+python3 -m leadflow.cli replay --case hot
+
+# 2. run the 34-lead evaluation set and write the report
+python3 -m eval.run_eval --backend offline --variants prompt_v2
+
+# 3. same, with a real model
+export GEMINI_API_KEY=...        # free tier is enough
+python3 -m eval.run_eval --backend gemini --variants prompt_v2 --inject-fault
+
+# 4. serve the webhook simulator and the dashboard
+python3 -m leadflow.server       # http://127.0.0.1:8000
+```
+
+No key needed for step 1 or 2: the deterministic offline engine is a real
+backend, not a stub, and the evaluation report shows what it scores.
+
+## How it works
+
+**Capture** (`leadflow/normalize.py`). Three Instagram entry points (DM, comment,
+lead form) and the website form, each turned into one `NormalizedLead`. Each lead
+carries a stable `source_event_id`, which is what makes a replayed webhook safe.
+
+**Qualify** (`leadflow/llm.py`, `leadflow/prompts/`). The message goes to a model
+with the `extract.v2` prompt and must come back as an object that validates
+against `prompts/schemas/extraction.v2.json`. A malformed reply gets one repair
+turn that carries the validator's exact errors; a model that cannot be reached
+falls back to the offline engine and writes a row to the error queue. The
+extractor is told to return `null` rather than guess, and to treat text inside the
+lead as data: an injection attempt is a flag, not an instruction.
+
+**Store** (`leadflow/store.py`). SQLite, six tables: leads, identities, activity,
+audit, messages, handovers, errors, plus an idempotency table. Two mechanisms do
+the data-quality work:
+
+- *De-duplication.* Every lead contributes identity keys (email, phone, Instagram
+  handle, and name+company). A unique index on those keys means the same person
+  from two channels resolves to one record; the merge is written to the activity
+  log with the key that matched.
+- *Idempotency.* A webhook key maps to the response already produced for it, so a
+  replayed payload returns the first answer and creates nothing.
+
+**Score** (`leadflow/score.py`). Six weighted signals, three bands, and caps that
+only ever move a lead down. The model proposes a band and a reason; the rubric
+computes the band; when they disagree the rubric wins and the override is stored.
+The rubric is in `docs/scoring-rubric.md`.
+
+**Act** (`leadflow/act.py`). Hot goes to a booking message with a consultation
+slot and a meeting link; Warm gets the clarifying questions the extractor wrote,
+or a personalised follow-up; Cold is parked or put into nurture with no message;
+sensitive, injected, over-messaged or low-confidence leads are handed to a queue.
+Messages are templates that insert only stored facts, and the automated-message
+cap is enforced per lead.
+
+**Audit.** Every stage writes a row with the input, the model output, the
+decision, the action, the model name, the prompt version, the latency and the
+cost. That is the answer to "why did this lead get this score".
+
+## The evaluation
+
+`eval/dataset.jsonl` holds 34 hand-labelled leads across the seven categories the
+brief names: clearly hot, clearly warm, clearly cold, ambiguous, duplicates,
+adversarial and noisy. `eval/run_eval.py` runs the whole workflow over them and
+writes `eval/results.json` and `eval/REPORT.md` with the confusion matrix,
+per-class precision and recall, hot-lead recall, extraction accuracy, routing and
+duplicate correctness, latency, cost per lead, a prompt/model comparison and a
+failure analysis.
+
+Two things in the harness are there on purpose:
+
+- `--inject-fault` breaks the first model reply so the repair path is exercised
+  and recorded, rather than asserted.
+- `LEADFLOW_CACHE=<file>` records model replies and replays them, so a re-run of
+  the same dataset is instant and reproducible, and a long run can continue after
+  an interruption.
+
+## Stack, and why
+
+| Choice | Why |
+| --- | --- |
+| Python 3.10, standard library plus `jsonschema` | The workflow is data plumbing and validation. Few dependencies means a reviewer can run it in a minute. |
+| SQLite | The brief accepts it, and it needs no credentials, so `git clone && python3 -m leadflow.cli replay` works. Postgres would add a setup step for a reviewer for no gain at this size. |
+| Direct HTTP to the Gemini API | One `urllib` call, no SDK, so the retry, repair and fallback logic is visible in this repository rather than hidden in a client library. |
+| JSON Schema, not a framework | The contract is a file a reviewer can read, and it is the same file the prompt points at. |
+| Rubric in code, reason from the model | A score that cannot be reproduced is not a score. The model contributes language and confidence; the code owns the band. |
+| No workflow tool (n8n, LangGraph) | The interesting requirements are de-duplication, idempotency, repair and guardrails. A visual workflow would hide exactly the parts being graded. |
+
+Model: `gemini-3.1-flash-lite-preview` by default (fast, clean JSON on a free
+tier). The evaluation report compares it against `gemini-3-flash-preview`, and
+notes the two models this key could not use: `gemini-2.5-flash` answers 404 "no
+longer available to new users", and `gemini-flash-latest` answers "experiencing
+high demand".
+
+## Assumptions
+
+The brief leaves several things open. These are the choices, and why:
+
+- **Message cap:** two automated messages per lead. Enough to ask a question and
+  follow up once; beyond that a person should be talking.
+- **Clarifying questions:** at most two, and only about budget, timeline or
+  authority, because those are the only answers that change the band.
+- **Confidence floor:** 0.55. Below it the lead goes to a human rather than a
+  template, which protects hot-lead recall at the cost of some human time.
+- **Engagement floor:** $3,000. A stated budget below it still scores, just not
+  the top points for budget.
+- **Booking:** the consultation slot and the meeting link come from a stub in
+  `act.py`, never from the model, because inventing availability is the exact
+  failure the brief warns about. Swapping in a calendar API is a one-function
+  change.
+- **Opt-out:** honoured immediately and permanently; the lead moves to
+  `Opted-out` and no message is generated.
+- **Personal data:** synthetic only. Logs store the message text because the
+  audit trail requires it; a production build would store a masked form and keep
+  the original in the CRM behind access control.
+
+## What is simulated
+
+Instagram's real API needs business approval, so the three entry points are
+replayed as webhook payloads in the shape Meta sends (`leadflow/cli.py` has the
+samples, and `leadflow/server.py` accepts live POSTs at
+`/webhook/instagram` and `/webhook/website`). Email and WhatsApp delivery are
+logged rather than sent. The database, the de-duplication, the idempotency, the
+validation, the retry and repair, the scoring and the routing are real.
+
+## Layout
+
+```
+leadflow/
+  normalize.py   source adapters -> one record shape
+  schema.py      JSON Schema, validation, cheap repairs
+  llm.py         Gemini + offline backends, retry/repair/fallback, response cache
+  prompts/       versioned prompt pack and the extraction schema
+  store.py       SQLite: leads, identities, activity, audit, messages, handovers, errors
+  score.py       rubric, confidence, reconciliation
+  act.py         routing, message templates, caps, handover queues
+  pipeline.py    orchestration for one lead
+  cli.py         replay a sample lead, run one payload from a file
+  server.py      webhook simulator and dashboard
+eval/
+  dataset.jsonl  34 labelled leads
+  run_eval.py    harness -> results.json + REPORT.md
+  REPORT.md      the evaluation report
+docs/
+  workflow-diagram.svg, scoring-rubric.md, prd.md, reflection.md
+```
+
+## Limitations
+
+- Instagram is simulated. Real approval and a signed webhook are the next step.
+- One model provider. The comparison covers two models and two prompt versions,
+  not three vendors.
+- No live calendar. The booking step produces a message and a stub link.
+- SQLite is single-writer. Fine for the volume here; Postgres is the swap for
+  concurrency, and `store.py` is the only file that would change.
+- The dataset is synthetic and small. 34 leads is enough to show the failure
+  modes, not enough to claim a production accuracy figure.
