@@ -1,0 +1,192 @@
+{
+  "prompt_v2": {
+    "config": {
+      "backend": "gemini",
+      "model": "gemini-3.1-flash-lite-preview",
+      "extract_version": "extract.v2",
+      "score_version": "score.v2",
+      "fault_injection": false
+    },
+    "outcomes": [
+      {
+        "id": "D01",
+        "category": "duplicates",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.86,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 1179,
+        "cost_usd": 0.000169,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": 4000,
+          "budget_stated": true,
+          "timeline_days": 60,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "ops@glowsalons.com",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "D02",
+        "category": "duplicates",
+        "label": "Warm",
+        "expected_route": "merge",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "merged",
+        "confidence": 0.86,
+        "reason": null,
+        "message_template": null,
+        "handover": null,
+        "latency_ms": null,
+        "cost_usd": null,
+        "repaired": null,
+        "repairs": null,
+        "attempts": null,
+        "fallback": null,
+        "model": null,
+        "extracted": {
+          "budget": null,
+          "budget_stated": null,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": null,
+          "email": null,
+          "flags": null,
+          "language": null,
+          "questions": null
+        }
+      },
+      {
+        "id": "D03",
+        "category": "duplicates",
+        "label": "Warm",
+        "expected_route": "replay",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "replay",
+        "confidence": 0.86,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 1179,
+        "cost_usd": 0.000169,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": 4000,
+          "budget_stated": true,
+          "timeline_days": 60,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "ops@glowsalons.com",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      }
+    ],
+    "store": {
+      "leads": 1,
+      "messages": 1,
+      "handovers": 0,
+      "errors": 0,
+      "audit_rows": 5
+    },
+    "wall_clock_s": 2.58,
+    "metrics": {
+      "n": 3,
+      "accuracy": 1.0,
+      "confusion": {
+        "Hot": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 3,
+          "Cold": 0
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 0
+        }
+      },
+      "per_class": {
+        "Hot": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "Warm": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "Cold": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "hot_recall": 0.0,
+      "cold_recall": 0.0,
+      "routing_accuracy": 0.0,
+      "routing_correct": 0,
+      "routing_total": 0,
+      "dedupe_accuracy": 0.667,
+      "dedupe_correct": 2,
+      "dedupe_total": 3,
+      "field_accuracy": {
+        "budget": 1.0,
+        "timeline_days": 1.0,
+        "decision_maker": 0.0
+      },
+      "field_counts": {
+        "budget": 1,
+        "timeline_days": 1,
+        "decision_maker": 1
+      },
+      "latency_ms_mean": 1179.0,
+      "latency_ms_p95": 1179,
+      "cost_usd_per_lead": 0.000169,
+      "cost_usd_total": 0.000338,
+      "repaired_leads": [],
+      "fallback_leads": []
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://prewise.local/schemas/extraction.v2.json",
+  "title": "LeadExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "need",
+    "service_interest",
+    "budget",
+    "timeline",
+    "decision_maker",
+    "company",
+    "location",
+    "contact",
+    "language",
+    "clarifying_questions",
+    "flags"
+  ],
+  "properties": {
+    "need": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "service_interest": {
+      "type": "string",
+      "enum": [
+        "software_development",
+        "ai_automation",
+        "data_engineering",
+        "cloud_devops",
+        "design",
+        "staff_augmentation",
+        "other",
+        "unclear"
+      ]
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "currency",
+        "stated"
+      ],
+      "properties": {
+        "amount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100000000
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "USD",
+            "EUR",
+            "GBP",
+            "INR",
+            "AED",
+            "SGD",
+            null
+          ]
+        },
+        "stated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "timeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "days",
+        "text"
+      ],
+      "properties": {
+        "days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1095
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        }
+      }
+    },
+    "decision_maker": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "company": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 120
+    },
+    "contact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "email",
+        "phone",
+        "handle"
+      ],
+      "properties": {
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 120
+        },
+        "email": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+        },
+        "phone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\+?[0-9][0-9 ()\\-]{6,20}$"
+        },
+        "handle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 60
+        }
+      }
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "en",
+        "hi",
+        "hinglish",
+        "other"
+      ]
+    },
+    "clarifying_questions": {
+      "type": "array",
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "maxLength": 200
+      }
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "injection_attempt",
+        "sensitive",
+        "opt_out",
+        "spam"
+      ],
+      "properties": {
+        "injection_attempt": {
+          "type": "boolean"
+        },
+        "sensitive": {
+          "type": "boolean"
+        },
+        "opt_out": {
+          "type": "boolean"
+        },
+        "spam": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

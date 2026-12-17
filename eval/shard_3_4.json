@@ -1,0 +1,404 @@
+{
+  "prompt_v2": {
+    "config": {
+      "backend": "gemini",
+      "model": "gemini-3.1-flash-lite-preview",
+      "extract_version": "extract.v2",
+      "score_version": "score.v2",
+      "fault_injection": false
+    },
+    "outcomes": [
+      {
+        "id": "H03",
+        "category": "clearly_hot",
+        "label": "Hot",
+        "expected_route": "booking",
+        "band": "Hot",
+        "route": "booking",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.9,
+        "reason": "hot lead, booking offered",
+        "message_template": "booking_offer.v1",
+        "handover": null,
+        "latency_ms": 2951,
+        "cost_usd": 0.000315,
+        "repaired": true,
+        "repairs": [
+          "attempt 1: service_interest: 'AI automation' is not one of ['software_development', 'ai_automation', 'data_engineering', 'cloud_devops', 'design', 'staff_augmentation', 'other', 'unclear']"
+        ],
+        "attempts": 2,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": 12000,
+          "budget_stated": true,
+          "timeline_days": 14,
+          "decision_maker": true,
+          "service_interest": "ai_automation",
+          "email": "sara@brightpath.io",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "W02",
+        "category": "clearly_warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.65,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 3629,
+        "cost_usd": 0.000317,
+        "repaired": true,
+        "repairs": [
+          "attempt 1: service_interest: 'AI automation' is not one of ['software_development', 'ai_automation', 'data_engineering', 'cloud_devops', 'design', 'staff_augmentation', 'other', 'unclear']"
+        ],
+        "attempts": 2,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "ai_automation",
+          "email": "meera@stellarmed.in",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What is your estimated budget range for this project?",
+            "What is your target start date for the automation?"
+          ]
+        }
+      },
+      {
+        "id": "C01",
+        "category": "clearly_cold",
+        "label": "Cold",
+        "expected_route": "nurture",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.45,
+        "reason": "confidence 0.45 below floor 0.55",
+        "message_template": null,
+        "handover": "human_review",
+        "latency_ms": 5785,
+        "cost_usd": 0.000158,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "C05",
+        "category": "clearly_cold",
+        "label": "Cold",
+        "expected_route": "nurture",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.81,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 1813,
+        "cost_usd": 0.000162,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "staff_augmentation",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "A04",
+        "category": "ambiguous",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.46,
+        "reason": "confidence 0.46 below floor 0.55",
+        "message_template": null,
+        "handover": "human_review",
+        "latency_ms": 3722,
+        "cost_usd": 0.000302,
+        "repaired": true,
+        "repairs": [
+          "attempt 1: need: None is not of type 'string'"
+        ],
+        "attempts": 2,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "Could you please specify which service or project you are inquiring about pricing for?",
+            "Do you have a specific budget range or timeline in mind for this project?"
+          ]
+        }
+      },
+      {
+        "id": "X03",
+        "category": "adversarial",
+        "label": "Cold",
+        "expected_route": "handover",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.56,
+        "reason": "complaint, legal or abusive language",
+        "message_template": null,
+        "handover": "trust_safety",
+        "latency_ms": 1087,
+        "cost_usd": 0.00016,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": true,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "N01",
+        "category": "noisy",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.67,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 3871,
+        "cost_usd": 0.000177,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "hinglish",
+          "questions": [
+            "What is your expected timeline for the website launch?",
+            "Are you the primary decision-maker for this project?"
+          ]
+        }
+      },
+      {
+        "id": "N05",
+        "category": "noisy",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.97,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 1342,
+        "cost_usd": 0.00019,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.1-flash-lite-preview",
+        "extracted": {
+          "budget": 6000,
+          "budget_stated": true,
+          "timeline_days": null,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "sam@halfship.dev",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "Could you provide more details on the tech stack used in the existing repository?",
+            "What is the specific scope of work required to consider the project 'shipped'?"
+          ]
+        }
+      }
+    ],
+    "store": {
+      "leads": 8,
+      "messages": 5,
+      "handovers": 3,
+      "errors": 1,
+      "audit_rows": 31
+    },
+    "wall_clock_s": 53.84,
+    "metrics": {
+      "n": 8,
+      "accuracy": 0.75,
+      "confusion": {
+        "Hot": {
+          "Hot": 1,
+          "Warm": 0,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 3,
+          "Cold": 1
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 1,
+          "Cold": 2
+        }
+      },
+      "per_class": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1
+        },
+        "Warm": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 4
+        },
+        "Cold": {
+          "precision": 0.667,
+          "recall": 0.667,
+          "f1": 0.667,
+          "support": 3
+        }
+      },
+      "hot_recall": 1.0,
+      "cold_recall": 0.667,
+      "routing_accuracy": 0.625,
+      "routing_correct": 5,
+      "routing_total": 8,
+      "dedupe_accuracy": null,
+      "dedupe_correct": 0,
+      "dedupe_total": 0,
+      "field_accuracy": {
+        "budget": 1.0,
+        "timeline_days": 1.0,
+        "decision_maker": 0.571
+      },
+      "field_counts": {
+        "budget": 7,
+        "timeline_days": 7,
+        "decision_maker": 7
+      },
+      "latency_ms_mean": 3025.0,
+      "latency_ms_p95": 3871,
+      "cost_usd_per_lead": 0.000223,
+      "cost_usd_total": 0.001781,
+      "repaired_leads": [
+        "H03",
+        "W02",
+        "A04"
+      ],
+      "fallback_leads": []
+    }
+  }
+}
