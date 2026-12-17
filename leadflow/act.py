@@ -34,7 +34,25 @@ def _first_name(lead: dict[str, Any]) -> str | None:
 
 
 def _need_short(lead: dict[str, Any]) -> str:
+    """A short, factual phrase for the message body.
+
+    The extractor often returns the whole message as `need`, including the
+    greeting and the budget sentence. Templates should read like a person wrote
+    them, so the clause that names the need is picked out and the commercial
+    detail is left to the fields that already hold it.
+    """
     need = (lead.get("need") or lead.get("message") or "").strip().rstrip(".")
+    low = need.lower()
+    for marker in ("we need ", "i need ", "need ", "we want ", "looking for ", "we are looking for "):
+        index = low.find(marker)
+        if index > 0:
+            need = need[index + len(marker):]
+            break
+    for stop in (", budget", ", and", ", our budget", ", timeline", ". "):
+        cut = need.lower().find(stop)
+        if cut > 12:
+            need = need[:cut]
+            break
     words = need.split()
     return " ".join(words[:14]) + ("…" if len(words) > 14 else "")
 
