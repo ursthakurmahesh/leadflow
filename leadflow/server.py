@@ -19,8 +19,13 @@ from leadflow.pipeline import Pipeline
 from leadflow.store import Store
 
 DB_PATH = os.environ.get("LEADFLOW_DB", "leadflow.db")
-STORE = Store(DB_PATH)
-PIPELINE = Pipeline(STORE, make_backend())
+BACKEND = make_backend()
+
+
+def open_store() -> Store:
+    """One connection per request: sqlite3 connections are thread-bound and this
+    server is threaded, so a shared connection would raise on the first request."""
+    return Store(DB_PATH)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -35,17 +40,27 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/":
             self._send(200, "text/html; charset=utf-8", DASHBOARD.encode())
         elif path == "/api/leads":
-            self._send(200, "application/json", json.dumps({"leads": STORE.list_leads(50)}).encode())
+            store = open_store()
+            try:
+                self._send(200, "application/json", json.dumps({"leads": store.list_leads(50)}).encode())
+            finally:
+                store.close()
         elif path.startswith("/api/leads/"):
-            lead = STORE.get_lead(path.rsplit("/", 1)[-1])
+            store = open_store()
+            lead = store.get_lead(path.rsplit("/", 1)[-1])
             if not lead:
                 self._send(404, "application/json", b'{"error":"not found"}')
                 return
-            body = {"lead": lead, "activity": STORE.activities(lead["id"]), "audit": STORE.audits(lead["id"]),
-                    "messages": STORE.messages(lead["id"])}
+            body = {"lead": lead, "activity": store.activities(lead["id"]), "audit": store.audits(lead["id"]),
+                    "messages": store.messages(lead["id"])}
+            store.close()
             self._send(200, "application/json", json.dumps(body).encode())
         elif path == "/api/health":
-            self._send(200, "application/json", json.dumps({"status": "ok", "store": STORE.stats()}).encode())
+            store = open_store()
+            try:
+                self._send(200, "application/json", json.dumps({"status": "ok", "store": store.stats()}).encode())
+            finally:
+                store.close()
         else:
             self._send(404, "text/plain", b"not found")
 
@@ -63,11 +78,14 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, "application/json", b'{"error":"body is not valid JSON"}')
             return
         source = "instagram" if path.endswith("instagram") else "website"
+        store = open_store()
         try:
-            result = PIPELINE.process(payload, source)
+            result = Pipeline(store, BACKEND).process(payload, source)
         except Exception as exc:  # a bad payload must not take the server down
             self._send(422, "application/json", json.dumps({"error": str(exc)}).encode())
             return
+        finally:
+            store.close()
         self._send(200, "application/json", json.dumps(result, default=str).encode())
 
     def _send(self, status: int, content_type: str, body: bytes) -> None:
