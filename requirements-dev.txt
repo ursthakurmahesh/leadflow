@@ -1,0 +1,3 @@
+# Test-only dependencies. The workflow itself needs nothing beyond requirements.txt.
+-r requirements.txt
+pytest>=8.0
