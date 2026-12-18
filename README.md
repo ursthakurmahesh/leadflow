@@ -29,6 +29,11 @@ band, reason, confidence, messages and audit rows, all clickable. It is a record
 not a live service, and it says so on the page. For the live thing, run
 `python3 -m leadflow.server` and POST to it, which is the same code path.
 
+**Demo video:** [`docs/demo.mp4`](docs/demo.mp4), four minutes, no audio track. It walks one
+Hot, one Warm, one Cold and one adversarial lead end to end, posts a live webhook from the
+dashboard, and states the evaluation result. It is committed here rather than hosted, so the
+link cannot rot.
+
 ## Quick start
 
 ```bash
