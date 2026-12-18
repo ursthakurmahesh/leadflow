@@ -104,6 +104,49 @@ Two things in the harness are there on purpose:
   the same dataset is instant and reproducible, and a long run can continue after
   an interruption.
 
+## Running the harness
+
+`eval/run_eval.py` is the only entry point; every number in `eval/REPORT.md`
+comes out of it. The flags that matter:
+
+| Flag | What it does |
+| --- | --- |
+| `--backend offline\|gemini` | Which engine runs the model steps. `offline` needs no key. |
+| `--model NAME` | Model id, e.g. `gemini-3.1-flash-lite-preview`. |
+| `--variants prompt_v1,prompt_v2` | Which prompt versions to run, one after another, into one report. This is the prompt comparison row. |
+| `--inject-fault` | Breaks the first model reply so the repair turn is exercised and recorded in the report. |
+| `--shard N/M` | Runs every Mth lead starting at N, and writes `eval/shard_N_M.json`. For runs longer than one work window. Shards exclude the duplicate cases on purpose. |
+| `--only-duplicates` | Runs just the three duplicate leads, in one process, so merging and idempotency are actually exercised. Writes `eval/dedupe.json`. |
+| `--merge a.json,b.json,...` | Merges shard files into `eval/results.json` and regenerates `eval/REPORT.md`. |
+
+`LEADFLOW_CACHE=eval/.model_cache.jsonl` turns on the response cache: model
+replies are recorded and replayed, so a second run of the same dataset finishes in
+seconds instead of minutes, and an interrupted run continues where it stopped.
+The cache committed here holds the replies behind the numbers in `eval/REPORT.md`.
+
+A full run on the free tier takes longer than a single shell call because the API
+rate-limits at roughly 7 to 10 requests a minute. The sequence that works:
+
+```bash
+export GEMINI_API_KEY=...
+export LEADFLOW_CACHE=eval/.model_cache.jsonl
+
+python3 -m eval.run_eval --backend gemini --model gemini-3.1-flash-lite-preview --variants prompt_v2 --shard 1/4
+python3 -m eval.run_eval --backend gemini --model gemini-3.1-flash-lite-preview --variants prompt_v2 --shard 2/4
+python3 -m eval.run_eval --backend gemini --model gemini-3.1-flash-lite-preview --variants prompt_v2 --shard 3/4
+python3 -m eval.run_eval --backend gemini --model gemini-3.1-flash-lite-preview --variants prompt_v2 --shard 4/4
+python3 -m eval.run_eval --backend gemini --model gemini-3.1-flash-lite-preview --variants prompt_v2 --only-duplicates
+
+python3 -m eval.run_eval --merge eval/shard_1_4.json,eval/shard_2_4.json,eval/shard_3_4.json,eval/shard_4_4.json,eval/dedupe.json
+```
+
+Model notes for this key, recorded so the next person does not rediscover them:
+`gemini-2.5-flash` answers 404 "no longer available to new users";
+`gemini-flash-latest` answers "experiencing high demand"; `gemini-3.1-flash-lite-preview`
+and `gemini-3-flash-preview` both work. The backend sets
+`thinkingConfig.thinkingBudget = 0` for extraction, which takes a call from about
+3 s to about 1 s, and drops that field automatically if a model rejects it.
+
 ## Stack, and why
 
 | Choice | Why |

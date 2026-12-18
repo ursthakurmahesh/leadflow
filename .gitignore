@@ -2,6 +2,5 @@ __pycache__/
 *.pyc
 *.db
 leadflow.db
-eval/.model_cache.jsonl
 .env
 .DS_Store
