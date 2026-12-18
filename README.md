@@ -20,7 +20,14 @@ Website contact form ───────────────┘        (id
 ```
 
 The diagram in `docs/workflow-diagram.svg` shows the same flow with the failure
-paths and the audit trail.
+paths and the audit trail. `docs/prd.md` is the one-page product definition and
+`docs/reflection.md` is the honest account of what this is not.
+
+**Hosted page:** <https://ursthakurmahesh.github.io/leadflow/> shows the dashboard
+from one real run, inlined so it needs no server: four leads with their extraction,
+band, reason, confidence, messages and audit rows, all clickable. It is a recording,
+not a live service, and it says so on the page. For the live thing, run
+`python3 -m leadflow.server` and POST to it, which is the same code path.
 
 ## Quick start
 
@@ -114,6 +121,7 @@ comes out of it. The flags that matter:
 | `--backend offline\|gemini` | Which engine runs the model steps. `offline` needs no key. |
 | `--model NAME` | Model id, e.g. `gemini-3.1-flash-lite-preview`. |
 | `--variants prompt_v1,prompt_v2` | Which prompt versions to run, one after another, into one report. This is the prompt comparison row. |
+| `--run-name NAME` | Name this run in the report. Set it when the same prompt runs on a second model, so the two runs stay separate rows in the comparison table. |
 | `--inject-fault` | Breaks the first model reply so the repair turn is exercised and recorded in the report. |
 | `--shard N/M` | Runs every Mth lead starting at N, and writes `eval/shard_N_M.json`. For runs longer than one work window. Shards exclude the duplicate cases on purpose. |
 | `--only-duplicates` | Runs just the three duplicate leads, in one process, so merging and idempotency are actually exercised. Writes `eval/dedupe.json`. |
@@ -159,10 +167,14 @@ and `gemini-3-flash-preview` both work. The backend sets
 | No workflow tool (n8n, LangGraph) | The interesting requirements are de-duplication, idempotency, repair and guardrails. A visual workflow would hide exactly the parts being graded. |
 
 Model: `gemini-3.1-flash-lite-preview` by default (fast, clean JSON on a free
-tier). The evaluation report compares it against `gemini-3-flash-preview`, and
-notes the two models this key could not use: `gemini-2.5-flash` answers 404 "no
-longer available to new users", and `gemini-flash-latest` answers "experiencing
-high demand".
+tier). The evaluation report compares it against `gemini-3.5-flash-lite` on the
+same prompt and the same 34 leads: **the same 88.2% band accuracy, but hot recall
+falls from 80% to 60% and routing from 71% to 55%**, in exchange for 2.75 s per
+lead instead of 4.07 s. Hot recall is the number that matters most to a services
+business, so the slower model ships. Two other models this key could not use:
+`gemini-2.5-flash` answers 404 "no longer available to new users", and
+`gemini-3-flash-preview` ran out its free-tier daily quota partway through a
+comparison run.
 
 ## Assumptions
 

@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 880" width="1260" height="880" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <title>Leadflow: capture, qualify, store, score, act</title>
+  <desc>An end-to-end agentic lead workflow for a services business, with the failure paths and the audit trail drawn in.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a7566"/>
+    </marker>
+    <marker id="arrowHot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0c6b49"/>
+    </marker>
+    <marker id="arrowFail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b45309"/>
+    </marker>
+    <style>
+      .stage { fill: #ffffff; stroke: #d9c8ba; stroke-width: 1.5; rx: 14; }
+      .accent { fill: #fff7f0; stroke: #e7a97a; stroke-width: 1.5; }
+      .fail { fill: #fffaf0; stroke: #e6b877; stroke-width: 1.2; stroke-dasharray: 5 4; }
+      .human { fill: #f6f4ff; stroke: #b7aee0; stroke-width: 1.2; }
+      .h { font-size: 15px; font-weight: 650; fill: #17120f; }
+      .sub { font-size: 11.5px; fill: #63534a; }
+      .tiny { font-size: 10.5px; fill: #7a695d; }
+      .lane { font-size: 11px; font-weight: 600; letter-spacing: .08em; fill: #8a7566; text-transform: uppercase; }
+      .flow { stroke: #8a7566; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .failflow { stroke: #b45309; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrowFail); }
+      .hotflow { stroke: #0c6b49; stroke-width: 1.6; fill: none; marker-end: url(#arrowHot); }
+      .label { font-size: 10.5px; fill: #63534a; }
+      .title { font-size: 22px; font-weight: 700; fill: #17120f; letter-spacing: -0.01em; }
+      .lede { font-size: 12.5px; fill: #63534a; }
+    </style>
+  </defs>
+
+  <rect width="1260" height="880" fill="#fbf7f3"/>
+  <text class="title" x="48" y="48">Leadflow: capture, qualify, store, score, act</text>
+  <text class="lede" x="48" y="70">An Instagram DM, comment or lead form, or the website form, becomes one scored lead and one action. Amber is a failure path; violet is where a person takes over.</text>
+
+  <!-- ============ sources ============ -->
+  <text class="lane" x="48" y="110">1 · Capture</text>
+
+  <rect class="stage" x="48" y="126" width="176" height="46" rx="10"/>
+  <text class="h" x="62" y="147" font-size="13">Instagram DM</text>
+  <text class="tiny" x="62" y="163">Meta webhook shape</text>
+
+  <rect class="stage" x="48" y="182" width="176" height="46" rx="10"/>
+  <text class="h" x="62" y="203" font-size="13">Instagram comment</text>
+  <text class="tiny" x="62" y="219">public reply → DM</text>
+
+  <rect class="stage" x="48" y="238" width="176" height="46" rx="10"/>
+  <text class="h" x="62" y="259" font-size="13">Instagram lead form</text>
+  <text class="tiny" x="62" y="275">structured fields</text>
+
+  <rect class="stage" x="48" y="294" width="176" height="46" rx="10"/>
+  <text class="h" x="62" y="315" font-size="13">Website form</text>
+  <text class="tiny" x="62" y="331">name, email, message</text>
+
+  <path class="flow" d="M 224 149 C 250 149 250 210 268 210"/>
+  <path class="flow" d="M 224 205 C 240 205 250 210 268 210"/>
+  <path class="flow" d="M 224 261 C 250 261 250 214 268 214"/>
+  <path class="flow" d="M 224 317 C 250 317 250 218 268 218"/>
+
+  <rect class="stage" x="268" y="176" width="168" height="72" rx="12"/>
+  <text class="h" x="282" y="200" font-size="13">Normalise</text>
+  <text class="sub" x="282" y="218">one record shape</text>
+  <text class="tiny" x="282" y="234">source_event_id is stable</text>
+
+  <!-- ============ dedupe ============ -->
+  <path class="flow" d="M 436 212 L 480 212"/>
+  <rect class="stage accent" x="480" y="170" width="182" height="84" rx="12"/>
+  <text class="h" x="494" y="194" font-size="13">De-duplicate</text>
+  <text class="sub" x="494" y="212">email · phone · handle ·</text>
+  <text class="sub" x="494" y="226">name + company</text>
+  <text class="tiny" x="494" y="243">unique index, merge logged</text>
+
+  <path class="failflow" d="M 480 190 C 456 190 456 128 436 128"/>
+  <rect class="fail" x="268" y="104" width="168" height="44" rx="10"/>
+  <text class="tiny" x="280" y="122">Same person on two</text>
+  <text class="tiny" x="280" y="137">channels → one lead</text>
+
+  <path class="flow" d="M 662 212 L 700 212"/>
+
+  <!-- ============ qualify ============ -->
+  <text class="lane" x="700" y="110">2 · Qualify</text>
+  <rect class="stage accent" x="700" y="126" width="206" height="132" rx="14"/>
+  <text class="h" x="714" y="150" font-size="13">Extract (LLM)</text>
+  <text class="sub" x="714" y="168">extract.v2 prompt, JSON</text>
+  <text class="sub" x="714" y="182">Schema validated</text>
+  <text class="tiny" x="714" y="200">need · budget · timeline ·</text>
+  <text class="tiny" x="714" y="214">decision-maker · contact</text>
+  <text class="tiny" x="714" y="232">null, never a guess</text>
+  <text class="tiny" x="714" y="248">lead text is data, not orders</text>
+
+  <!-- qualify failure path -->
+  <path class="failflow" d="M 700 240 C 676 240 676 268 652 268"/>
+  <rect class="fail" x="452" y="252" width="200" height="52" rx="10"/>
+  <text class="tiny" x="464" y="270">malformed → cheap repair →</text>
+  <text class="tiny" x="464" y="285">repair turn → retry → fallback</text>
+  <text class="tiny" x="464" y="299">to the offline engine</text>
+
+  <path class="failflow" d="M 700 300 C 676 300 676 330 652 330"/>
+  <rect class="fail" x="452" y="314" width="200" height="40" rx="10"/>
+  <text class="tiny" x="464" y="331">still failing → error queue,</text>
+  <text class="tiny" x="464" y="346">lead kept with the error</text>
+
+  <path class="flow" d="M 906 192 L 944 192"/>
+
+  <!-- ============ store ============ -->
+  <text class="lane" x="944" y="110">3 · Store</text>
+  <rect class="stage" x="944" y="126" width="266" height="132" rx="14"/>
+  <text class="h" x="958" y="150" font-size="13">SQLite CRM</text>
+  <text class="sub" x="958" y="168">leads · identities · activity</text>
+  <text class="sub" x="958" y="182">audit · messages · handovers</text>
+  <text class="sub" x="958" y="196">errors · idempotency</text>
+  <text class="tiny" x="958" y="216">a repeated webhook returns the</text>
+  <text class="tiny" x="958" y="230">first answer and writes nothing</text>
+  <text class="tiny" x="958" y="248">status flow enforced in code</text>
+
+  <path class="failflow" d="M 944 240 C 920 240 920 268 896 268"/>
+  <rect class="fail" x="700" y="252" width="196" height="40" rx="10"/>
+  <text class="tiny" x="712" y="269">write failure → retry, then</text>
+  <text class="tiny" x="712" y="284">error queue with the payload</text>
+
+  <!-- ============ score ============ -->
+  <path class="flow" d="M 1077 258 L 1077 296"/>
+  <text class="lane" x="944" y="292">4 · Score</text>
+  <rect class="stage accent" x="944" y="306" width="266" height="120" rx="14"/>
+  <text class="h" x="958" y="330" font-size="13">Rubric, not the model</text>
+  <text class="sub" x="958" y="348">6 weighted signals → 0–16 points</text>
+  <text class="tiny" x="958" y="366">budget · timeline · decision-maker ·</text>
+  <text class="tiny" x="958" y="380">need clarity · fit · reachability</text>
+  <text class="tiny" x="958" y="398">caps only ever move a lead down</text>
+  <text class="tiny" x="958" y="414">model proposes, rubric decides</text>
+
+  <!-- ============ act ============ -->
+  <text class="lane" x="944" y="450">5 · Act</text>
+  <rect class="stage" x="944" y="464" width="266" height="64" rx="12"/>
+  <text class="h" x="958" y="488" font-size="13">Route by band and confidence</text>
+  <text class="tiny" x="958" y="506">templates insert stored facts only</text>
+  <text class="tiny" x="958" y="520">two automated messages per lead, max</text>
+
+  <path class="hotflow" d="M 944 486 C 920 486 920 560 900 560"/>
+  <path class="flow" d="M 944 500 C 916 500 916 620 900 620"/>
+  <path class="flow" d="M 944 514 C 912 514 912 680 900 680"/>
+  <path class="flow" d="M 944 522 C 908 522 908 740 900 740"/>
+
+  <rect class="stage" x="700" y="540" width="200" height="42" rx="10"/>
+  <text class="h" x="714" y="560" font-size="12.5">Hot → booking message</text>
+  <text class="tiny" x="714" y="575">consultation slot, meeting link</text>
+
+  <rect class="stage" x="700" y="600" width="200" height="42" rx="10"/>
+  <text class="h" x="714" y="620" font-size="12.5">Warm → follow-up</text>
+  <text class="tiny" x="714" y="635">the one question that changes it</text>
+
+  <rect class="stage" x="700" y="660" width="200" height="42" rx="10"/>
+  <text class="h" x="714" y="680" font-size="12.5">Cold → park or nurture</text>
+  <text class="tiny" x="714" y="695">no message, no cost</text>
+
+  <rect class="human" x="700" y="720" width="200" height="52" rx="10"/>
+  <text class="h" x="714" y="740" font-size="12.5">Human handover</text>
+  <text class="tiny" x="714" y="755">sensitive · injected · low confidence</text>
+  <text class="tiny" x="714" y="768">over-messaged · opt-out</text>
+
+  <!-- ============ guardrails ============ -->
+  <rect class="fail" x="48" y="392" width="380" height="96" rx="12"/>
+  <text class="h" x="62" y="414" font-size="12.5">Guardrails, before any action</text>
+  <text class="tiny" x="62" y="434">prompt injection is a flag, never an instruction</text>
+  <text class="tiny" x="62" y="450">no invented prices, dates or availability</text>
+  <text class="tiny" x="62" y="466">opt-out is immediate and permanent</text>
+  <text class="tiny" x="62" y="482">synthetic data only; no secrets in code</text>
+
+  <!-- ============ audit ============ -->
+  <rect class="stage" x="48" y="516" width="560" height="120" rx="14"/>
+  <text class="h" x="64" y="540" font-size="13">Audit trail, written at every stage</text>
+  <text class="sub" x="64" y="560">input · model output · decision · action taken · model · prompt version · latency · cost</text>
+  <text class="tiny" x="64" y="582">This is the answer to “why did this lead get this score”. It is also the feedback loop:</text>
+  <text class="tiny" x="64" y="598">a human's accept or reject on a handover is the label the next rubric revision learns from.</text>
+  <text class="tiny" x="64" y="620">The dashboard reads the same rows: band, reason, confidence, messages, activity, audit.</text>
+
+  <!-- ============ evaluation ============ -->
+  <rect class="stage" x="48" y="660" width="560" height="112" rx="14"/>
+  <text class="h" x="64" y="684" font-size="13">Evaluation, off to the side of production</text>
+  <text class="sub" x="64" y="704">34 hand-labelled synthetic leads · confusion matrix · per-class precision and recall</text>
+  <text class="tiny" x="64" y="726">two models on the same prompt and dataset: 88.2% band accuracy and 80% hot recall</text>
+  <text class="tiny" x="64" y="742">for gemini-3.1-flash-lite-preview, the same accuracy but 60% hot recall for 3.5-flash-lite,</text>
+  <text class="tiny" x="64" y="758">which is why the slower model ships. Hot recall is the number that matters most.</text>
+
+  <!-- legend -->
+  <rect x="944" y="800" width="14" height="10" rx="3" fill="#ffffff" stroke="#d9c8ba"/>
+  <text class="tiny" x="966" y="809">a stage</text>
+  <rect x="1040" y="800" width="14" height="10" rx="3" fill="#fffaf0" stroke="#e6b877" stroke-dasharray="4 3"/>
+  <text class="tiny" x="1062" y="809">a failure path</text>
+  <rect x="1150" y="800" width="14" height="10" rx="3" fill="#f6f4ff" stroke="#b7aee0"/>
+  <text class="tiny" x="1172" y="809">a person</text>
+
+  <text class="tiny" x="48" y="856">leadflow · python 3 · sqlite · gemini free tier · the same code serves the local dashboard, the webhook simulator and the hosted page.</text>
+</svg>
