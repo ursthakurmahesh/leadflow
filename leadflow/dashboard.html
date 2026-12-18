@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Leadflow dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: #fbf7f3; color: #17120f; }
+  header { padding: 26px 32px 10px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -0.01em; }
+  .sub { color: #63534a; font-size: 13px; }
+  .counts { display: flex; gap: 8px; font-size: 12px; }
+  .right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  #send { font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 10px; border: 1px solid #b8763f;
+          background: #fff; color: #9a4a12; cursor: pointer; }
+  #send:hover { background: #fdf2e9; }
+  #send[disabled] { opacity: .6; cursor: default; }
+  .count { background: #fff; border: 1px solid #ebe0d6; border-radius: 999px; padding: 5px 12px; }
+  .count b { font-variant-numeric: tabular-nums; }
+  main { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(420px, 1.1fr); gap: 16px;
+         padding: 12px 32px 48px; align-items: start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .list { display: grid; gap: 10px; }
+  .row { background: #fff; border: 1px solid #ebe0d6; border-radius: 14px; padding: 13px 15px; cursor: pointer;
+         transition: border-color .12s ease, box-shadow .12s ease; }
+  .row:hover { border-color: #d9c8ba; }
+  .row.sel { border-color: #b8763f; box-shadow: 0 0 0 3px #f6e9dd; }
+  .top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .id { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: #7a695d; }
+  .band { font-weight: 700; font-size: 11px; padding: 3px 9px; border-radius: 999px; letter-spacing: .02em; }
+  .Hot { background: #e9f7f0; color: #0c6b49; }
+  .Warm { background: #eef4fe; color: #1d4ed8; }
+  .Cold { background: #f4f4f5; color: #52525b; }
+  .status { font-size: 12px; color: #63534a; }
+  .need { margin: 7px 0 0; font-weight: 600; }
+  .meta { margin-top: 7px; font-size: 12px; color: #63534a; }
+  .empty { color: #63534a; }
+  .detail { background: #fff; border: 1px solid #ebe0d6; border-radius: 16px; padding: 20px 22px; position: sticky; top: 16px; }
+  .detail h2 { margin: 0 0 2px; font-size: 17px; }
+  .detail h3 { margin: 22px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #8a7566; }
+  dl { display: grid; grid-template-columns: 132px 1fr; gap: 6px 12px; margin: 10px 0 0; font-size: 13px; }
+  dt { color: #7a695d; }
+  dd { margin: 0; }
+  code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: #f6f1ec; padding: 1px 5px; border-radius: 5px; }
+  .msg { margin: 8px 0 0; padding: 11px 13px; background: #fbf7f3; border: 1px solid #f0e6dc; border-radius: 12px; font-size: 13px; }
+  .msg .tpl { font-size: 11px; color: #8a7566; display: block; margin-bottom: 4px; }
+  .log { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+  .log li { padding: 6px 0; border-bottom: 1px dashed #f0e6dc; display: flex; gap: 10px; }
+  .log li:last-child { border-bottom: 0; }
+  .log .k { color: #8a7566; min-width: 96px; font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .audit { font: 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; color: #4b3f36; }
+  .tag { display: inline-block; background: #fdeee4; color: #9a4a12; border-radius: 6px; padding: 1px 7px; font-size: 11px; margin-right: 6px; }
+</style></head>
+<body>
+<header>
+  <div>
+    <h1>Leadflow</h1>
+    <div class="sub">Capture &rarr; qualify &rarr; store &rarr; score &rarr; act. Click a lead to see the decision and its audit trail.</div>
+  </div>
+  <div class="right">
+    <button id="send" title="Post one of the sample payloads as a new lead">Send a sample lead</button>
+    <div class="counts" id="counts"></div>
+  </div>
+</header>
+<main>
+  <div class="list" id="leads"><p class="empty">loading&hellip;</p></div>
+  <div class="detail" id="detail"><p class="empty">Select a lead.</p></div>
+</main>
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SAMPLES = /*__SAMPLES__*/ {};
+let current = null;
+let sent = 0;
+
+async function sendSample() {
+  const names = Object.keys(SAMPLES);
+  if (!names.length) return;
+  const name = names[sent % names.length];
+  sent += 1;
+  const sample = JSON.parse(JSON.stringify(SAMPLES[name]));
+  const tag = '-' + Date.now().toString(36);
+  if (sample.source === 'website') sample.payload.submission_id += tag;
+  else sample.payload.entry[0].messaging[0].message.mid += tag;
+  const button = document.getElementById('send');
+  button.disabled = true;
+  button.textContent = 'sending ' + name + '…';
+  try {
+    const res = await fetch('/api/' + sample.source, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sample.payload),
+    });
+    const out = await res.json();
+    button.textContent = name + ' → ' + (out.band || out.error || 'done');
+    current = out.lead_id || current;
+    await load();
+  } finally {
+    setTimeout(() => { button.disabled = false; button.textContent = 'Send a sample lead'; }, 2200);
+  }
+}
+
+async function load() {
+  const { leads } = await (await fetch('/api/leads')).json();
+  const wrap = document.getElementById('leads');
+  const counts = document.getElementById('counts');
+  const by = { Hot: 0, Warm: 0, Cold: 0, unscored: 0 };
+  leads.forEach(l => by[l.score] = (by[l.score] || 0) + 1);
+  counts.innerHTML = ['Hot','Warm','Cold'].map(b => `<span class="count">${b} <b>${by[b]||0}</b></span>`).join('')
+    + `<span class="count">total <b>${leads.length}</b></span>`;
+  if (!leads.length) {
+    wrap.innerHTML = '<p class="empty">No leads yet. POST a payload to /webhook/instagram or /webhook/website.</p>';
+    return;
+  }
+  wrap.innerHTML = leads.map(l => `
+    <div class="row ${l.id === current ? 'sel' : ''}" data-id="${esc(l.id)}">
+      <div class="top">
+        <span class="band ${esc(l.score || '')}">${esc(l.score || 'unscored')}</span>
+        <span class="status">${esc(l.status)} &middot; ${esc(l.route || '')} &middot; ${esc(l.source)}</span>
+        <span class="id">${esc(l.id)}</span>
+      </div>
+      <p class="need">${esc(l.need || l.message || '')}</p>
+      <div class="meta">confidence ${l.confidence ?? '-'} &middot; ${esc(l.service_interest || '')}${l.budget_amount ? ' &middot; budget ' + esc(l.budget_amount) + ' ' + esc(l.budget_currency || '') : ''}${l.timeline_days != null ? ' &middot; ' + l.timeline_days + 'd' : ''}</div>
+    </div>`).join('');
+  wrap.querySelectorAll('.row').forEach(el => el.onclick = () => open(el.dataset.id));
+  if (!current) open(leads[0].id);
+}
+
+async function open(id) {
+  current = id;
+  document.querySelectorAll('.row').forEach(el => el.classList.toggle('sel', el.dataset.id === id));
+  const res = await fetch('/api/lead?id=' + encodeURIComponent(id));
+  if (!res.ok) { document.getElementById('detail').innerHTML = '<p class="empty">Not found.</p>'; return; }
+  const { lead, activity, audit, messages } = await res.json();
+  const flags = (lead.flags || []).map(f => `<span class="tag">${esc(f)}</span>`).join('');
+  document.getElementById('detail').innerHTML = `
+    <h2>${esc(lead.score || 'unscored')} &middot; ${esc(lead.status)}</h2>
+    <div class="meta">${esc(lead.route || '')} &middot; confidence ${lead.confidence ?? '-'} &middot; owner ${esc(lead.owner || '-')}</div>
+    ${flags ? `<h3>Flags</h3><div>${flags}</div>` : ''}
+    <h3>Why this band</h3>
+    <div class="msg">${esc(lead.score_reason || 'no reason recorded')}</div>
+    <h3>Extracted</h3>
+    <dl>
+      <dt>need</dt><dd>${esc(lead.need || '-')}</dd>
+      <dt>service</dt><dd>${esc(lead.service_interest || '-')}</dd>
+      <dt>budget</dt><dd>${esc(lead.budget_amount ?? 'not stated')} ${esc(lead.budget_currency || '')}</dd>
+      <dt>timeline</dt><dd>${lead.timeline_days != null ? lead.timeline_days + ' days' : 'not stated'}</dd>
+      <dt>decision maker</dt><dd>${lead.decision_maker === 1 || lead.decision_maker === true ? 'yes' : lead.decision_maker === 0 || lead.decision_maker === false ? 'no' : 'unknown'}</dd>
+      <dt>contact</dt><dd>${esc(lead.email || lead.phone || lead.handle || '-')}</dd>
+      <dt>company</dt><dd>${esc(lead.company || '-')}</dd>
+      <dt>language</dt><dd>${esc(lead.language || '-')}</dd>
+    </dl>
+    ${messages && messages.length ? `<h3>Messages sent (${messages.length})</h3>` + messages.map(m => `
+      <div class="msg"><span class="tpl">${esc(m.template_id || m.channel)} &middot; ${esc(m.ts || '')}</span>${esc(m.body || '')}</div>`).join('') : '<h3>Messages sent</h3><p class="meta">None. Cold leads are parked and handovers wait for a person.</p>'}
+    <h3>Activity</h3>
+    <ul class="log">${(activity || []).map(a => `<li><span class="k">${esc(a.kind)}</span><span>${esc(typeof a.detail === 'string' ? a.detail : JSON.stringify(a.detail))}</span></li>`).join('')}</ul>
+    <h3>Audit (model, prompt, decision)</h3>
+    <ul class="log audit">${(audit || []).map(a => `<li><span class="k">${esc(a.stage)}</span><span>${esc(a.model || '')} ${esc(a.prompt_version || '')} &middot; ${esc(a.decision || '')}${a.latency_ms != null ? ' &middot; ' + a.latency_ms + 'ms' : ''}</span></li>`).join('')}</ul>`;
+}
+document.getElementById('send').onclick = sendSample;
+load();
+</script>
+</body></html>
