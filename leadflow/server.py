@@ -157,10 +157,33 @@ load();
 """
 
 
+def seed_demo(pipeline: Pipeline) -> None:
+    """Put the four demo leads through the workflow on a fresh store.
+
+    A hosted demo opens on an empty page otherwise, which shows a reviewer the
+    furniture and none of the behaviour. Only runs when the store has no leads,
+    so a redeploy does not duplicate them.
+    """
+    from leadflow.cli import SAMPLES
+
+    for name in ("hot", "warm", "cold", "adversarial"):
+        sample = SAMPLES[name]
+        pipeline.process(sample["payload"], sample["source"])
+        print(f"seeded {name}")
+
+
 def main() -> None:
     port = int(os.environ.get("PORT", "8000"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"leadflow dashboard on http://127.0.0.1:{port}  (store: {DB_PATH})")
+    host = os.environ.get("HOST", "127.0.0.1")
+    if os.environ.get("LEADFLOW_SEED_DEMO", "0") == "1":
+        store = open_store()
+        try:
+            if store.stats().get("leads", 0) == 0:
+                seed_demo(Pipeline(store, BACKEND))
+        finally:
+            store.close()
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"leadflow dashboard on http://{host}:{port}  (store: {DB_PATH})")
     server.serve_forever()
 
 
