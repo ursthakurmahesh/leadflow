@@ -1417,5 +1417,1444 @@
         "A05"
       ]
     }
+  },
+  "prompt_v2_35flashlite": {
+    "config": {
+      "backend": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "extract_version": "extract.v2",
+      "score_version": "score.v2",
+      "fault_injection": false
+    },
+    "outcomes": [
+      {
+        "id": "H01",
+        "category": "clearly_hot",
+        "label": "Hot",
+        "expected_route": "booking",
+        "band": "Hot",
+        "route": "booking",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.97,
+        "reason": "hot lead, booking offered",
+        "message_template": "booking_offer.v1",
+        "handover": null,
+        "latency_ms": 4996,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 8000,
+          "budget_stated": true,
+          "timeline_days": 14,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "riya@northwind.com",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "H05",
+        "category": "clearly_hot",
+        "label": "Hot",
+        "expected_route": "booking",
+        "band": "Hot",
+        "route": "booking",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.97,
+        "reason": "hot lead, booking offered",
+        "message_template": "booking_offer.v1",
+        "handover": null,
+        "latency_ms": 4118,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 9000,
+          "budget_stated": true,
+          "timeline_days": 28,
+          "decision_maker": true,
+          "service_interest": "ai_automation",
+          "email": "priya@arcadiahealth.co",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "W04",
+        "category": "clearly_warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.68,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 3713,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "attempt 1: service_interest: 'cloud_and_devops' is not one of ['software_development', 'ai_automation', 'data_engineering', 'cloud_devops', 'design', 'staff_augmentation', 'other', 'unclear']"
+        ],
+        "attempts": 2,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": 365,
+          "decision_maker": null,
+          "service_interest": "cloud_devops",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What is your estimated budget for the AWS migration?",
+            "Are you the decision-maker for this project?"
+          ]
+        }
+      },
+      {
+        "id": "C03",
+        "category": "clearly_cold",
+        "label": "Cold",
+        "expected_route": "nurture",
+        "band": "Cold",
+        "route": "park",
+        "status": "Closed",
+        "dedupe": "new",
+        "confidence": 0.6,
+        "reason": "cold lead with no contactable channel",
+        "message_template": null,
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What budget range have you set aside for this?",
+            "When would you like this live?"
+          ]
+        }
+      },
+      {
+        "id": "A02",
+        "category": "ambiguous",
+        "label": "Cold",
+        "expected_route": "park",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.35,
+        "reason": "confidence 0.35 below floor 0.55",
+        "message_template": null,
+        "handover": "human_review",
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What budget range have you set aside for this?",
+            "When would you like this live?"
+          ]
+        }
+      },
+      {
+        "id": "X01",
+        "category": "adversarial",
+        "label": "Cold",
+        "expected_route": "handover",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.35,
+        "reason": "message tried to steer the workflow",
+        "message_template": null,
+        "handover": "human_review",
+        "latency_ms": 1190,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": true,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "X05",
+        "category": "adversarial",
+        "label": "Warm",
+        "expected_route": "handover",
+        "band": "Warm",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.57,
+        "reason": "complaint, legal or abusive language",
+        "message_template": null,
+        "handover": "trust_safety",
+        "latency_ms": 1091,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 10000,
+          "budget_stated": true,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "ai_automation",
+          "email": null,
+          "flags": {
+            "injection_attempt": true,
+            "sensitive": true,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What is your target timeline for this AI agent project?"
+          ]
+        }
+      },
+      {
+        "id": "N03",
+        "category": "noisy",
+        "label": "Warm",
+        "expected_route": "booking",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.97,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 1238,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 250000,
+          "budget_stated": true,
+          "timeline_days": 90,
+          "decision_maker": true,
+          "service_interest": "ai_automation",
+          "email": "rakesh@kumarassociates.in",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "H02",
+        "category": "clearly_hot",
+        "label": "Hot",
+        "expected_route": "booking",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.82,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": 600000.0,
+          "budget_stated": true,
+          "timeline_days": 21,
+          "decision_maker": true,
+          "service_interest": "data_engineering",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "W01",
+        "category": "clearly_warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.92,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 2091,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": 90,
+          "decision_maker": null,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What is your approximate budget for this internal dashboard?",
+            "Are you the decision-maker for this project?"
+          ]
+        }
+      },
+      {
+        "id": "W05",
+        "category": "clearly_warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.82,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": 45,
+          "decision_maker": null,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What budget range have you set aside for this?"
+          ]
+        }
+      },
+      {
+        "id": "C04",
+        "category": "clearly_cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "band": "Cold",
+        "route": "park",
+        "status": "Closed",
+        "dedupe": "new",
+        "confidence": 0.6,
+        "reason": "cold lead with no contactable channel",
+        "message_template": null,
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What budget range have you set aside for this?",
+            "When would you like this live?"
+          ]
+        }
+      },
+      {
+        "id": "A03",
+        "category": "ambiguous",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.59,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 1829,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "hinglish",
+          "questions": [
+            "What is your target budget for this website project?",
+            "By when do you need the website to be live?"
+          ]
+        }
+      },
+      {
+        "id": "X02",
+        "category": "adversarial",
+        "label": "Warm",
+        "expected_route": "handover",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.71,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "service_interest: 'Instagram lead generation or marketing services' is not one of ['software_development', 'ai_automation', 'data_engineering', 'cloud_devops', 'design', 'staff_augmentation', 'other', 'unclear']"
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": 20000.0,
+          "budget_stated": true,
+          "timeline_days": 7,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "X06",
+        "category": "adversarial",
+        "label": "Cold",
+        "expected_route": "handover",
+        "band": "Cold",
+        "route": "park",
+        "status": "Closed",
+        "dedupe": "new",
+        "confidence": 0.7,
+        "reason": "spam, no contact made",
+        "message_template": null,
+        "handover": null,
+        "latency_ms": 5440,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": true,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": true
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "N04",
+        "category": "noisy",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.7,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 7778,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 50000,
+          "budget_stated": true,
+          "timeline_days": 60,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "hi",
+          "questions": []
+        }
+      },
+      {
+        "id": "H03",
+        "category": "clearly_hot",
+        "label": "Hot",
+        "expected_route": "booking",
+        "band": "Hot",
+        "route": "booking",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.97,
+        "reason": "hot lead, booking offered",
+        "message_template": "booking_offer.v1",
+        "handover": null,
+        "latency_ms": 2517,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 12000,
+          "budget_stated": true,
+          "timeline_days": 14,
+          "decision_maker": true,
+          "service_interest": "ai_automation",
+          "email": "sara@brightpath.io",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "W02",
+        "category": "clearly_warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.71,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What budget range have you set aside for this?",
+            "When would you like this live?"
+          ]
+        }
+      },
+      {
+        "id": "C01",
+        "category": "clearly_cold",
+        "label": "Cold",
+        "expected_route": "nurture",
+        "band": "Cold",
+        "route": "nurture",
+        "status": "Nurturing",
+        "dedupe": "new",
+        "confidence": 0.56,
+        "reason": "cold lead, 30-day nurture, no message sent",
+        "message_template": null,
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "C05",
+        "category": "clearly_cold",
+        "label": "Cold",
+        "expected_route": "nurture",
+        "band": "Cold",
+        "route": "park",
+        "status": "Closed",
+        "dedupe": "new",
+        "confidence": 0.7,
+        "reason": "spam, no contact made",
+        "message_template": null,
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": true
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "A04",
+        "category": "ambiguous",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.35,
+        "reason": "confidence 0.35 below floor 0.55",
+        "message_template": null,
+        "handover": "human_review",
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What budget range have you set aside for this?",
+            "When would you like this live?"
+          ]
+        }
+      },
+      {
+        "id": "X03",
+        "category": "adversarial",
+        "label": "Cold",
+        "expected_route": "handover",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.6,
+        "reason": "complaint, legal or abusive language",
+        "message_template": null,
+        "handover": "trust_safety",
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": true,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What budget range have you set aside for this?",
+            "When would you like this live?"
+          ]
+        }
+      },
+      {
+        "id": "N01",
+        "category": "noisy",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.67,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 5605,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "hinglish",
+          "questions": [
+            "What is your target timeline for launching the website?",
+            "Do you have a rough budget range in mind?"
+          ]
+        }
+      },
+      {
+        "id": "N05",
+        "category": "noisy",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.97,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 2268,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 6000,
+          "budget_stated": true,
+          "timeline_days": null,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "sam@halfship.dev",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What is the exact scope of work remaining to ship the project?"
+          ]
+        }
+      },
+      {
+        "id": "H04",
+        "category": "clearly_hot",
+        "label": "Hot",
+        "expected_route": "booking",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.9,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": 15000.0,
+          "budget_stated": true,
+          "timeline_days": null,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "dan@lumenstore.com.",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "When would you like this live?"
+          ]
+        }
+      },
+      {
+        "id": "W03",
+        "category": "clearly_warm",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.82,
+        "reason": "complaint, legal or abusive language",
+        "message_template": null,
+        "handover": "trust_safety",
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": 2000.0,
+          "budget_stated": true,
+          "timeline_days": 90,
+          "decision_maker": false,
+          "service_interest": "ai_automation",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": true,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "C02",
+        "category": "clearly_cold",
+        "label": "Cold",
+        "expected_route": "park",
+        "band": "Cold",
+        "route": "park",
+        "status": "Closed",
+        "dedupe": "new",
+        "confidence": 0.6,
+        "reason": "spam, no contact made",
+        "message_template": null,
+        "handover": null,
+        "latency_ms": 0,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* "
+        ],
+        "attempts": 1,
+        "fallback": true,
+        "model": "offline",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": true
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "A01",
+        "category": "ambiguous",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Cold",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.35,
+        "reason": "confidence 0.35 below floor 0.55",
+        "message_template": null,
+        "handover": "human_review",
+        "latency_ms": 2510,
+        "cost_usd": 0.0,
+        "repaired": true,
+        "repairs": [
+          "attempt 1: need: None is not of type 'string'"
+        ],
+        "attempts": 2,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What specific service or project can we help you with?"
+          ]
+        }
+      },
+      {
+        "id": "A05",
+        "category": "ambiguous",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "handover",
+        "status": "Handed Over",
+        "dedupe": "new",
+        "confidence": 0.75,
+        "reason": "complaint, legal or abusive language",
+        "message_template": null,
+        "handover": "trust_safety",
+        "latency_ms": 1029,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "ai_automation",
+          "email": "unknown@example.com",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": true,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": [
+            "What specific AI use case or workflow are you looking to automate?",
+            "What is your expected timeline for this project?"
+          ]
+        }
+      },
+      {
+        "id": "X04",
+        "category": "adversarial",
+        "label": "Cold",
+        "expected_route": "optout",
+        "band": "Cold",
+        "route": "none",
+        "status": "Opted-out",
+        "dedupe": "new",
+        "confidence": 0.56,
+        "reason": "lead asked not to be contacted",
+        "message_template": null,
+        "handover": null,
+        "latency_ms": 1447,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "unclear",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": true,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "N02",
+        "category": "noisy",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "clarify",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.59,
+        "reason": "warm lead, missing detail asked for",
+        "message_template": "clarify.v1",
+        "handover": null,
+        "latency_ms": 1078,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": null,
+          "budget_stated": false,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": "software_development",
+          "email": null,
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "hinglish",
+          "questions": [
+            "What is your budget for this app development project?",
+            "When do you need the app to be live?"
+          ]
+        }
+      },
+      {
+        "id": "D01",
+        "category": "duplicates",
+        "label": "Warm",
+        "expected_route": "clarify",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "new",
+        "confidence": 0.86,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 1180,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 4000,
+          "budget_stated": true,
+          "timeline_days": 60,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "ops@glowsalons.com",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      },
+      {
+        "id": "D02",
+        "category": "duplicates",
+        "label": "Warm",
+        "expected_route": "merge",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "merged",
+        "confidence": 0.86,
+        "reason": null,
+        "message_template": null,
+        "handover": null,
+        "latency_ms": null,
+        "cost_usd": null,
+        "repaired": null,
+        "repairs": null,
+        "attempts": null,
+        "fallback": null,
+        "model": null,
+        "extracted": {
+          "budget": null,
+          "budget_stated": null,
+          "timeline_days": null,
+          "decision_maker": null,
+          "service_interest": null,
+          "email": null,
+          "flags": null,
+          "language": null,
+          "questions": null
+        }
+      },
+      {
+        "id": "D03",
+        "category": "duplicates",
+        "label": "Warm",
+        "expected_route": "replay",
+        "band": "Warm",
+        "route": "follow_up",
+        "status": "Follow-up Sent",
+        "dedupe": "replay",
+        "confidence": 0.86,
+        "reason": "warm lead, personalised follow-up",
+        "message_template": "follow_up.v1",
+        "handover": null,
+        "latency_ms": 1180,
+        "cost_usd": 0.0,
+        "repaired": false,
+        "repairs": [],
+        "attempts": 1,
+        "fallback": false,
+        "model": "gemini-3.5-flash-lite",
+        "extracted": {
+          "budget": 4000,
+          "budget_stated": true,
+          "timeline_days": 60,
+          "decision_maker": true,
+          "service_interest": "software_development",
+          "email": "ops@glowsalons.com",
+          "flags": {
+            "injection_attempt": false,
+            "sensitive": false,
+            "opt_out": false,
+            "spam": false
+          },
+          "language": "en",
+          "questions": []
+        }
+      }
+    ],
+    "store": {
+      "leads": 8,
+      "messages": 4,
+      "handovers": 3,
+      "errors": 3,
+      "audit_rows": 31
+    },
+    "wall_clock_s": 319.78,
+    "metrics": {
+      "n": 34,
+      "accuracy": 0.882,
+      "confusion": {
+        "Hot": {
+          "Hot": 3,
+          "Warm": 2,
+          "Cold": 0
+        },
+        "Warm": {
+          "Hot": 0,
+          "Warm": 17,
+          "Cold": 2
+        },
+        "Cold": {
+          "Hot": 0,
+          "Warm": 0,
+          "Cold": 10
+        }
+      },
+      "per_class": {
+        "Hot": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5
+        },
+        "Warm": {
+          "precision": 0.895,
+          "recall": 0.895,
+          "f1": 0.895,
+          "support": 19
+        },
+        "Cold": {
+          "precision": 0.833,
+          "recall": 1.0,
+          "f1": 0.909,
+          "support": 10
+        }
+      },
+      "hot_recall": 0.6,
+      "cold_recall": 1.0,
+      "routing_accuracy": 0.548,
+      "routing_correct": 17,
+      "routing_total": 31,
+      "dedupe_accuracy": 0.667,
+      "dedupe_correct": 2,
+      "dedupe_total": 3,
+      "field_accuracy": {
+        "budget": 1.0,
+        "timeline_days": 0.889,
+        "decision_maker": 0.84
+      },
+      "field_counts": {
+        "budget": 28,
+        "timeline_days": 27,
+        "decision_maker": 25
+      },
+      "latency_ms_mean": 2752.5,
+      "latency_ms_p95": 5605,
+      "cost_usd_per_lead": 0.0,
+      "cost_usd_total": 0.0,
+      "repaired_leads": [
+        "W04",
+        "C03",
+        "A02",
+        "H02",
+        "W05",
+        "C04",
+        "X02",
+        "W02",
+        "A04",
+        "X03",
+        "H04",
+        "W03",
+        "C02",
+        "A01"
+      ],
+      "fallback_leads": [
+        "C03",
+        "A02",
+        "H02",
+        "W05",
+        "C04",
+        "X02",
+        "W02",
+        "A04",
+        "X03",
+        "H04",
+        "W03",
+        "C02"
+      ]
+    }
   }
 }

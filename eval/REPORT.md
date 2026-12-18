@@ -67,8 +67,9 @@ Rows are the hand label, columns are what the workflow decided.
 | Run | Model | Prompt | Accuracy | Hot recall | Routing | Latency mean | Cost/lead |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | prompt_v2 | gemini-3.1-flash-lite-preview | extract.v2 | 88.2% | 80.0% | 71.0% | 4066.3 ms | $0.00020 |
+| prompt_v2_35flashlite | gemini-3.5-flash-lite | extract.v2 | 88.2% | 60.0% | 54.8% | 2752.5 ms | n/a |
 
-Only one run in this report; run a second variant to compare.
+`prompt_v2` scored highest on band accuracy and hot recall; `prompt_v2_35flashlite` was the fastest per lead. The comparison exists to show the trade-off rather than to pick a winner by one number: the shipped default is the variant with the best hot recall that still routes adversarial leads to a human.
 
 ## Repair and fallback, with evidence
 

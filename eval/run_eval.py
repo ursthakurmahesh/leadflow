@@ -24,7 +24,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from leadflow import prompts                      # noqa: E402
-from leadflow.llm import LLMUnavailable, make_backend  # noqa: E402
+from leadflow.llm import PRICES as _PRICES, LLMUnavailable, make_backend  # noqa: E402
 from leadflow.pipeline import Pipeline            # noqa: E402
 from leadflow.store import Store                  # noqa: E402
 
@@ -309,9 +309,13 @@ def write_report(runs: dict[str, dict[str, Any]], path: Path) -> None:
     for name, run in runs.items():
         cfg = run["config"]
         m = run["metrics"]
+        # A model with no published list price in PRICES reports n/a rather than
+        # $0.00, which would read as free rather than as unpriced.
+        priced = cfg["model"] in _PRICES
+        cost = f"${m['cost_usd_per_lead']:.5f}" if priced else "n/a"
         add(f"| {name} | {cfg['model']} | {cfg['extract_version']} | {m['accuracy']:.1%} | "
             f"{m['hot_recall']:.1%} | {m['routing_accuracy']:.1%} | {m['latency_ms_mean']} ms | "
-            f"${m['cost_usd_per_lead']:.5f} |")
+            f"{cost} |")
     add("")
     add(_comparison_commentary(runs))
     add("")
@@ -414,6 +418,9 @@ def main() -> None:
     parser.add_argument("--only-duplicates", action="store_true",
                         help="run only the duplicate cases, which must be scored in one process to merge")
     parser.add_argument("--merge", default=None, help="comma separated shard files to merge into one report")
+    parser.add_argument("--run-name", default=None,
+                        help="name this run in the report; defaults to the variant name. Set it when the "
+                             "same prompt is run on a second model, so the two runs stay separate rows")
     args = parser.parse_args()
 
     rows = load_dataset()
@@ -454,8 +461,9 @@ def main() -> None:
         score_version = prompts.SCORE_V1 if variant == "prompt_v1" else prompts.SCORE_V2
         print(f"running {variant} on {args.backend}…", flush=True)
         try:
-            runs[variant] = run_dataset(rows, args.backend, args.model, extract_version, score_version,
-                                        inject_fault=args.inject_fault and variant == "prompt_v2")
+            runs[args.run_name or variant] = run_dataset(rows, args.backend, args.model, extract_version,
+                                                         score_version,
+                                                         inject_fault=args.inject_fault and variant == "prompt_v2")
         except LLMUnavailable as exc:
             print(f"{variant}: model unavailable ({exc}); skipping", flush=True)
 
