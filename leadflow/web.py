@@ -39,16 +39,27 @@ def dashboard_html() -> str:
 
 
 def _decode(lead: dict[str, Any]) -> dict[str, Any]:
-    """JSON columns come back as text; the dashboard wants the arrays."""
+    """JSON columns come back as text; the dashboard wants lists.
+
+    `flags` is stored as a dict of flag -> bool, so it is flattened to the names
+    that are actually set: a page that shows every flag, most of them false, is
+    worse than one that shows the two that fired.
+    """
     for key in ("flags", "clarifying_questions", "signals"):
         value = lead.get(key)
         if isinstance(value, str) and value:
             try:
-                lead[key] = json.loads(value)
+                value = json.loads(value)
             except json.JSONDecodeError:
-                lead[key] = [value]
+                value = [value]
+        if key == "flags":
+            if isinstance(value, dict):
+                value = [name for name, on in value.items() if on]
+            elif not isinstance(value, list):
+                value = [] if value in ("", None) else [str(value)]
         elif value in ("", None):
-            lead[key] = []
+            value = []
+        lead[key] = value
     return lead
 
 

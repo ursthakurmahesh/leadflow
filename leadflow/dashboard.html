@@ -70,6 +70,8 @@
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SAMPLES = /*__SAMPLES__*/ {};
+// A static build inlines a recorded run here and turns off the live calls.
+const DATA = /*__DATA__*/ null;
 let current = null;
 let sent = 0;
 
@@ -99,7 +101,7 @@ async function sendSample() {
 }
 
 async function load() {
-  const { leads } = await (await fetch('/api/leads')).json();
+  const { leads } = DATA || await (await fetch('/api/leads')).json();
   const wrap = document.getElementById('leads');
   const counts = document.getElementById('counts');
   const by = { Hot: 0, Warm: 0, Cold: 0, unscored: 0 };
@@ -127,10 +129,17 @@ async function load() {
 async function open(id) {
   current = id;
   document.querySelectorAll('.row').forEach(el => el.classList.toggle('sel', el.dataset.id === id));
-  const res = await fetch('/api/lead?id=' + encodeURIComponent(id));
-  if (!res.ok) { document.getElementById('detail').innerHTML = '<p class="empty">Not found.</p>'; return; }
-  const { lead, activity, audit, messages } = await res.json();
-  const flags = (lead.flags || []).map(f => `<span class="tag">${esc(f)}</span>`).join('');
+  let payload;
+  if (DATA) {
+    payload = DATA.details[id];
+  } else {
+    const res = await fetch('/api/lead?id=' + encodeURIComponent(id));
+    if (!res.ok) { document.getElementById('detail').innerHTML = '<p class="empty">Not found.</p>'; return; }
+    payload = await res.json();
+  }
+  const { lead, activity, audit, messages } = payload;
+  const flagList = Array.isArray(lead.flags) ? lead.flags : (lead.flags ? [String(lead.flags)] : []);
+  const flags = flagList.map(f => `<span class="tag">${esc(f)}</span>`).join('');
   document.getElementById('detail').innerHTML = `
     <h2>${esc(lead.score || 'unscored')} &middot; ${esc(lead.status)}</h2>
     <div class="meta">${esc(lead.route || '')} &middot; confidence ${lead.confidence ?? '-'} &middot; owner ${esc(lead.owner || '-')}</div>
@@ -155,7 +164,8 @@ async function open(id) {
     <h3>Audit (model, prompt, decision)</h3>
     <ul class="log audit">${(audit || []).map(a => `<li><span class="k">${esc(a.stage)}</span><span>${esc(a.model || '')} ${esc(a.prompt_version || '')} &middot; ${esc(a.decision || '')}${a.latency_ms != null ? ' &middot; ' + a.latency_ms + 'ms' : ''}</span></li>`).join('')}</ul>`;
 }
-document.getElementById('send').onclick = sendSample;
+if (DATA) { document.getElementById('send').hidden = true; }
+else { document.getElementById('send').onclick = sendSample; }
 load();
 </script>
 </body></html>
