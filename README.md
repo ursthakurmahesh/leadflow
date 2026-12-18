@@ -160,6 +160,32 @@ and `gemini-3-flash-preview` both work. The backend sets
 `thinkingConfig.thinkingBudget = 0` for extraction, which takes a call from about
 3 s to about 1 s, and drops that field automatically if a model rejects it.
 
+## Tests
+
+The suite runs on the standard library plus `pytest`. No key, no network, no
+database file left behind: every test gets its own SQLite store in a temp
+directory, and the model is a scripted stand-in with the same `generate` method a
+real backend has.
+
+```bash
+pip install -r requirements-dev.txt
+pytest                      # 84 tests, well under a second
+```
+
+| File | What it pins down |
+| --- | --- |
+| `conftest.py` | The fixtures: a throwaway SQLite store per test, the scripted model backend, and a schema-valid extraction to vary. It sits at the repository root so `pytest` needs no install step. |
+| `tests/test_normalize.py` | The four source shapes (Instagram DM, comment, lead form, website form), the stable `source_event_id`, and the payloads that should be refused. |
+| `tests/test_contracts.py` | The extraction contract, then the loop around the model call: required fields, enums, the email pattern, prose instead of JSON, the string-to-number repairs, one repair turn carrying the validator's errors, giving up after two bad replies, an unreachable model, and the cost arithmetic. |
+| `tests/test_store.py` | The SQLite round trip: structured and JSON columns, the unique identity key, idempotent replays, the message key, audit, handover and error rows. |
+| `tests/test_routing.py` | The rubric and the route: the 15-point hot lead, the guardrail caps, the budget floor, the confidence bounds, the model/rubric reconcile, then booking, clarify, follow-up, nurture, park, opt-out, the sensitive and injection handovers, the message cap, and templates that only insert stored facts. |
+| `tests/test_pipeline.py` | The whole workflow end to end with the model stubbed: a hot lead through every stage, the audit order, an idempotent replay, a cross-channel merge, a name-and-company merge flagged for review, the fallback when the model dies, the repair path, the rubric overriding the model, the leads that must never be messaged, and the functions the webhook server and the hosted page call. |
+| `tests/test_status.py` | The status machine: the allowed path, a skipped stage refused, and an opted-out lead that cannot move again. |
+
+The tests are meant to fail when the behaviour changes, so they were checked
+against deliberate breakage: raising the hot threshold, removing the injection
+handover, and dropping the unique index on identity keys each turn the suite red.
+
 ## Stack, and why
 
 | Choice | Why |
@@ -232,6 +258,9 @@ eval/
   REPORT.md      the evaluation report
 docs/
   workflow-diagram.svg, scoring-rubric.md, prd.md, reflection.md
+tests/
+  the suite described above
+conftest.py      shared fixtures, at the root so pytest needs no install step
 ```
 
 ## Limitations
