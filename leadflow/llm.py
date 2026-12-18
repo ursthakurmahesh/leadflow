@@ -169,8 +169,10 @@ class GeminiBackend:
                 }
             except urllib.error.HTTPError as exc:
                 detail = exc.read().decode()[:300]
-                if exc.code == 400 and "thinking" in detail.lower() and "thinkingConfig" in payload["generationConfig"]:
-                    # This model does not take a thinking budget; drop it and retry.
+                if exc.code == 400 and "thinkingConfig" in payload["generationConfig"]:
+                    # This model does not take a thinking budget. Some answer with a
+                    # named error, others with a bare "invalid argument", so the field
+                    # itself is the condition: drop it and retry once.
                     payload["generationConfig"].pop("thinkingConfig", None)
                     continue
                 last = LLMUnavailable(f"HTTP {exc.code}: {detail}")
