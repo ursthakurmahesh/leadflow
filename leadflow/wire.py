@@ -1,4 +1,8 @@
-"""Plumbing shared by the serverless functions: JSON out, JSON in."""
+"""The bits of HTTP plumbing the serverless functions share.
+
+They live in the package rather than beside the functions because each function
+is bundled on its own: a sibling module in `api/` is not importable at runtime.
+"""
 
 from __future__ import annotations
 

@@ -4,3 +4,4 @@ __pycache__/
 leadflow.db
 .env
 .DS_Store
+.vercel

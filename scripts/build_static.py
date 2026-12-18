@@ -30,7 +30,22 @@ workflow, inlined so it needs no server. The live version is
 <a href="https://github.com/ursthakurmahesh/leadflow">repository</a>.</div>"""
 
 
+def build_live() -> None:
+    """The page the hosted deployment serves: the same file, calling the API.
+
+    Vercel serves `public/` as the static root, so this has to exist as a file
+    rather than being rendered by a function.
+    """
+    out = pathlib.Path(__file__).resolve().parents[1] / "public"
+    out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(web.dashboard_html())
+    print(f"wrote {out / 'index.html'}")
+
+
 def main() -> None:
+    if "--live" in sys.argv:
+        build_live()
+        return
     leads = web.list_leads(50)["leads"]
     details = {lead["id"]: web.lead_detail(lead["id"]) for lead in leads}
     data = {"leads": leads, "details": details}
